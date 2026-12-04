@@ -1,0 +1,98 @@
+# cspell: disable
+
+[project]
+name = "lab-flask-rest"
+version = "0.1.0"
+description = "REST API with Flask Lab"
+authors = [{ name = "John Rofrano" }]
+license = "Apache-2.0"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "Flask>=3.1.3,<4",
+    "redis>=4.5.4,<5",
+    "flask-redis>=0.4.0,<0.5",
+    "python-dotenv>=1.2.4,<2",
+    "gunicorn>=26.2.0,<27",
+]
+
+[dependency-groups]
+dev = [
+    "pylint>=4.1.3,<5.0.0",
+    "flake8>=7.4.2,<8",
+    "Flake8-pyproject>=1.2.4,<2",
+    "black>=26.10.1,<27",
+    "pytest>=9.1.1,<10",
+    "pytest-spec>=6.1.0,<7",
+    "pytest-cov>=7.1.0,<8",
+    "factory-boy>=3.3.0,<4",
+    "coverage>=7.17.0,<8",
+    "honcho>=2.0.0,<3",
+    "httpie>=3.2.4,<4",
+]
+
+[tool.uv]
+package = false
+
+########################################
+# Tool configurations
+########################################
+
+# Setup Lint configuration
+[tool.pylint.'MESSAGES CONTROL']
+max-line-length = 127
+disable = "no-member,protected-access,global-statement"
+
+# Setup PyTest configuration
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "--spec --cov=service --cov-fail-under=95"
+spec_test_format = "{result} {docstring_summary}"
+testpaths = ["tests"]
+
+# Setup Black configuration
+[tool.black]
+line-length = 127
+
+# setup Flake8 configuration
+[tool.flake8]
+max-line-length = 127
+exclude = [
+    ".git",
+    "__pycache__",
+    "build",
+    "dist",
+]
+per-file-ignores = [
+    "*/__init__.py:F401 E402",
+    "tests/*:S101",
+]
+max-complexity = 10
+count = true
+
+# Setup Coverage configuration
+[tool.coverage.run]
+source = ["service"]
+omit = [
+    "venv/*",
+    ".venv/*"
+]
+
+[tool.coverage.report]
+show_missing = true
+exclude_lines = [
+    "pragma: no cover",
+    "pragma: no branch",
+    "pass",
+    "subprocess.CalledProcessError",
+    "sys.exit",
+    "if __name__ == .__main__.:"
+]
+ignore_errors = true
+
+[tool.coverage.xml]
+output="./coverage.xml"
+
+[tool.coverage.html]
+title = "Test Coverage Report"
+directory = "coverage_html_report"
