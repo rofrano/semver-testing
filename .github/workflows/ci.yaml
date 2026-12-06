@@ -44,7 +44,7 @@ jobs:
           uv run pylint service --max-line-length=127
 
       - name: Run unit tests with PyTest
-        run: uv run pytest --pspec --cov=service --cov-fail-under=95
+        run: uv run pytest --spec --cov=service --cov-fail-under=95
         env:
           DATABASE_URI: "redis://redis:6379"
 
