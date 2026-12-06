@@ -39,12 +39,12 @@ jobs:
 
       - name: Linting
         run: |
-          flake8 service --count --select=E9,F63,F7,F82 --show-source --statistics
-          flake8 service --count --max-complexity=10 --max-line-length=127 --statistics
-          pylint service --max-line-length=127
+          uv run flake8 service --count --select=E9,F63,F7,F82 --show-source --statistics
+          uv run flake8 service --count --max-complexity=10 --max-line-length=127 --statistics
+          uv run pylint service --max-line-length=127
 
       - name: Run unit tests with PyTest
-        run: pytest --pspec --cov=service --cov-fail-under=95
+        run: uv run pytest --pspec --cov=service --cov-fail-under=95
         env:
           DATABASE_URI: "redis://redis:6379"
 
