@@ -1,3 +1,9 @@
+## [1.0.1-rc.2](https://github.com/rofrano/semver-testing/compare/v1.0.1-rc.1...v1.0.1-rc.2) (2026-12-07)
+
+### Bug Fixes
+
+* added xml report generation option to coverage ([5a3de12](https://github.com/rofrano/semver-testing/commit/5a3de12c4e116e41224fb0230b04a4bc6547f60d))
+
 ## [1.0.1-rc.1](https://github.com/rofrano/semver-testing/compare/v1.0.0...v1.0.1-rc.1) (2026-12-07)
 
 ### Bug Fixes
