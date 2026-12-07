@@ -1,3 +1,9 @@
+## [1.0.1-rc.1](https://github.com/rofrano/semver-testing/compare/v1.0.0...v1.0.1-rc.1) (2026-12-07)
+
+### Bug Fixes
+
+* upgraded codecov from v3 to v5 ([318a713](https://github.com/rofrano/semver-testing/commit/318a7132d0534cfb7b8aa41397ee9a6c53e49963))
+
 ## 1.0.0 (2026-12-07)
 
 ### Features
