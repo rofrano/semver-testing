@@ -110,6 +110,40 @@ There is no need to manually bring the development environment down. When you cl
 
 If you have any issues with the Docker containers, here are some tips for [manually controlling containers](docs/software-prerequisites.md#some-docker-commands-for-manual-control)
 
+## Releases
+
+This repository uses [semantic-release](https://semantic-release.gitbook.io/semantic-release/) to automate versioning and publishing. Versions are determined by **conventional commits** — no manual tagging is required.
+
+### Conventional commit types
+
+| Commit prefix | Example | Version bump |
+|---|---|---|
+| `fix:` | `fix: handle missing counter key` | Patch — `1.0.0` → `1.0.1` |
+| `feat:` | `feat: add counter reset endpoint` | Minor — `1.0.0` → `1.1.0` |
+| `feat!:` or `BREAKING CHANGE:` footer | `feat!: redesign counter API` | Major — `1.0.0` → `2.0.0` |
+| `chore:`, `docs:`, `style:`, `refactor:`, `test:`, `ci:` | `docs: update README` | No release |
+
+### Release branches
+
+| Branch | Tag format | Use |
+|---|---|---|
+| `master` | `v1.2.3` | Production releases |
+| `release-candidate` | `v1.2.3-rc.1`, `rc.2`, … | Pre-release validation |
+
+After a `release-candidate` is verified, merge it into `master`. semantic-release will then publish the final `v1.2.3` production release.
+
+Each release automatically:
+- Creates a git tag (`v1.2.3`)
+- Opens a [GitHub Release](../../releases) with generated release notes
+- Appends a new section to `CHANGELOG.md` and commits it back (commit subject contains `[skip ci]` so it doesn't trigger another CI run)
+
+### Adopting this in another repository
+
+1. Copy `.releaserc` from the root of this repo into the root of your repo (it is language-agnostic — no `package.json` required).
+2. Add the `release` job from `.github/workflows/ci.yaml` to your workflow, changing `needs: build` to point at your test job.
+3. Ensure the workflow has `contents: write`, `issues: write`, and `pull-requests: write` permissions (see the job-level `permissions` block).
+4. If your `master` branch is protected, generate a Personal Access Token or GitHub App token with push access and store it as `RELEASE_TOKEN`, then replace `GITHUB_TOKEN` in the job's `env` block.
+
 ## License
 
 Copyright (c) John Rofrano. All rights reserved.
